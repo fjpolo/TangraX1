@@ -11,7 +11,7 @@ fi
 SYNTH_DIR="$ROOT_DIR/build/synth"
 mkdir -p "$SYNTH_DIR"
 
-TOP_MODULE="${1:-wb_interconnect}"
+TOP_MODULE="${1:-top}"
 RTL_INC="-I$ROOT_DIR/rtl/soc"
 RTL_SRCS=$(find "$ROOT_DIR/rtl" -name "*.v" | sort)
 
@@ -50,3 +50,4 @@ else
 fi
 
 echo "=== [SYNTH] Done ==="
+
