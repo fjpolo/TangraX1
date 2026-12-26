@@ -16,6 +16,7 @@ test_rtl/formal/*/bus_health_latch/
 test_rtl/formal/*/wb_arbiter_7to1/
 test_rtl/formal/*/wb_decoder/
 test_rtl/formal/*/wb_interconnect/
+test_rtl/formal/*/top/
 *.sqlite
 *.o
 *.elf

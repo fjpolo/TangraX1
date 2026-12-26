@@ -1,0 +1,29 @@
+[tasks]
+bound
+prf
+cvr
+
+[options]
+bound:  mode bmc
+bound:  depth 16
+prf:    mode prove
+prf:    depth 8
+cvr:    mode cover
+cvr:    depth 32
+
+[engines]
+bound:  smtbmc z3
+prf:    smtbmc z3
+cvr:    smtbmc z3
+
+[script]
+read_verilog -sv -I../../../rtl/soc -DTOP -formal wb_arbiter_7to1.v wb_decoder.v wb_interconnect.v bus_health_latch.v top_formal.v
+prep -top top
+
+[files]
+top_formal.v
+../../../rtl/bus/wb_arbiter_7to1.v
+../../../rtl/bus/wb_decoder.v
+../../../rtl/bus/wb_interconnect.v
+../../../rtl/periph/bus_health_latch.v
+../../../rtl/soc/soc_config.vh
