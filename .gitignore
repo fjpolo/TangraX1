@@ -1,0 +1,28 @@
+# Simulation & Build Artifacts
+*.vvp
+*.vcd
+*.fst
+*.lxt2
+sim/out/
+obj_dir/
+*.o
+*.elf
+*.bin
+*.hex
+*.mi
+*.map
+*.lst
+
+# Gowin / IDE Artifacts
+impl/
+*.gprj.user
+*.fs
+*.pack
+*.rpt.html
+*.posp
+
+# OS / Editor
+.DS_Store
+*.swp
+*.swo
+*~
