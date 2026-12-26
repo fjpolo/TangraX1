@@ -16,7 +16,7 @@ if [ -f "$HOME/oss-cad-suite/environment" ]; then
     source "$HOME/oss-cad-suite/environment"
 fi
 
-ROOT_DIR="$(cd "../../../.." && pwd)"
+ROOT_DIR="$(cd "../../.." && pwd)"
 RTL_INC="-I$ROOT_DIR/rtl/soc"
 RTL_SRCS="$ROOT_DIR/{rtl_rel_path}"
 
@@ -82,12 +82,12 @@ prf:    smtbmc z3
 cvr:    smtbmc z3
 
 [script]
-read_verilog -sv -I../../../../rtl/soc -D{macro_name} -formal {module_name}_formal.v
+read_verilog -sv -I../../../rtl/soc -D{macro_name} -formal {module_name}_formal.v
 prep -top {module_name}
 
 [files]
 {module_name}_formal.v
-../../../../rtl/soc/soc_config.vh
+../../../rtl/soc/soc_config.vh
 """
 
 FORMAL_PROPERTIES_V = """`ifdef FORMAL
@@ -120,7 +120,7 @@ if [ -f "$HOME/oss-cad-suite/environment" ]; then
     source "$HOME/oss-cad-suite/environment"
 fi
 
-ROOT_DIR="$(cd "../../../.." && pwd)"
+ROOT_DIR="$(cd "../../.." && pwd)"
 ORIGINAL_FILE="$ROOT_DIR/{rtl_rel_path}"
 FORMAL_FILE="properties.v"
 CONFIG_FILE="{module_name}.sby"
@@ -177,3 +177,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -1,0 +1,14 @@
+[options]
+mode cover
+depth 32
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -sv -I../../../rtl/soc -DWB_DECODER -formal wb_decoder_formal.v
+prep -top wb_decoder
+
+[files]
+wb_decoder_formal.v
+../../../rtl/soc/soc_config.vh

@@ -1,0 +1,158 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52+117 (git sha1 8bdbf797d, x86_64-apple-darwin23.5-clang++ 18.1.8 -fPIC -O3)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `wb_interconnect'. Setting top module to wb_interconnect.
+
+2.1. Analyzing design hierarchy..
+Top module:  \wb_interconnect
+Used module:     $paramod\wb_decoder\NUM_SLAVES=s32'00000000000000000000000000010000
+Used module:     $paramod\wb_arbiter_7to1\NUM_MASTERS=s32'00000000000000000000000000000111
+
+2.2. Analyzing design hierarchy..
+Top module:  \wb_interconnect
+Used module:     $paramod\wb_decoder\NUM_SLAVES=s32'00000000000000000000000000010000
+Used module:     $paramod\wb_arbiter_7to1\NUM_MASTERS=s32'00000000000000000000000000000111
+Removed 0 unused modules.
+Module wb_interconnect directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== wb_interconnect ===
+
+   Number of wires:                149
+   Number of wire bits:           3148
+   Number of public wires:          43
+   Number of public wire bits:    1363
+   Number of ports:                 32
+   Number of port bits:           1256
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                118
+     $add                           42
+     $assert                         5
+     $assume                         2
+     $cover                          2
+     $eqx                           46
+     $ff                             9
+     $le                             4
+     $logic_not                      1
+     $lt                             1
+     $mux                            2
+     $not                            1
+     $paramod\wb_arbiter_7to1\NUM_MASTERS=s32'00000000000000000000000000000111      1
+     $paramod\wb_decoder\NUM_SLAVES=s32'00000000000000000000000000010000      1
+     $reduce_or                      1
+
+=== $paramod\wb_decoder\NUM_SLAVES=s32'00000000000000000000000000010000 ===
+
+   Number of wires:                 96
+   Number of wire bits:            971
+   Number of public wires:          28
+   Number of public wire bits:     784
+   Number of ports:                 22
+   Number of port bits:            769
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 81
+     $anyinit                        2
+     $assume                         1
+     $eq                            17
+     $logic_and                      3
+     $logic_not                      2
+     $logic_or                       2
+     $mux                           46
+     $neg                            1
+     $not                            1
+     $shift                          2
+     $shiftx                         4
+
+=== $paramod\wb_arbiter_7to1\NUM_MASTERS=s32'00000000000000000000000000000111 ===
+
+   Number of wires:                 77
+   Number of wire bits:            876
+   Number of public wires:          34
+   Number of public wire bits:     709
+   Number of ports:                 25
+   Number of port bits:            663
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 62
+     $anyinit                        3
+     $assume                         1
+     $logic_and                      3
+     $logic_not                      3
+     $logic_or                       1
+     $mux                           36
+     $neg                            1
+     $not                            2
+     $or                             2
+     $shift                          4
+     $shiftx                         6
+
+=== design hierarchy ===
+
+   wb_interconnect                   1
+     $paramod\wb_arbiter_7to1\NUM_MASTERS=s32'00000000000000000000000000000111      1
+     $paramod\wb_decoder\NUM_SLAVES=s32'00000000000000000000000000010000      1
+
+   Number of wires:                322
+   Number of wire bits:           4995
+   Number of public wires:         105
+   Number of public wire bits:    2856
+   Number of ports:                 79
+   Number of port bits:           2688
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                259
+     $add                           42
+     $anyinit                        5
+     $assert                         5
+     $assume                         4
+     $cover                          2
+     $eq                            17
+     $eqx                           46
+     $ff                             9
+     $le                             4
+     $logic_and                      6
+     $logic_not                      6
+     $logic_or                       3
+     $lt                             1
+     $mux                           84
+     $neg                            2
+     $not                            4
+     $or                             2
+     $reduce_or                      1
+     $shift                          6
+     $shiftx                        10
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module $paramod\wb_arbiter_7to1\NUM_MASTERS=s32'00000000000000000000000000000111.
+Creating SMT-LIBv2 representation of module $paramod\wb_decoder\NUM_SLAVES=s32'00000000000000000000000000010000.
+Creating SMT-LIBv2 representation of module wb_interconnect.
+
+End of script. Logfile hash: 721a6f8695, CPU: user 0.05s system 0.01s, MEM: 7.96 MB peak
+Yosys 0.52+117 (git sha1 8bdbf797d, x86_64-apple-darwin23.5-clang++ 18.1.8 -fPIC -O3)
+Time spent: 58% 2x write_smt2 (0 sec), 30% 2x read_rtlil (0 sec), ...

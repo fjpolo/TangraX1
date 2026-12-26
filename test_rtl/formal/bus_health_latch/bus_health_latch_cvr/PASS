@@ -1,0 +1,7 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+engine_0 (smtbmc z3) returned pass
+cover trace: engine_0/trace0.vcd
+  reached cover statement bus_health_latch._witness_.check_cover_bus_health_latch_formal_v_241_55 at bus_health_latch_formal.v:241.13-241.25 in step 3
+cover trace: engine_0/trace1.vcd
+  reached cover statement bus_health_latch._witness_.check_cover_bus_health_latch_formal_v_240_54 at bus_health_latch_formal.v:240.13-240.31 in step 5

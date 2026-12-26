@@ -1,0 +1,14 @@
+[options]
+mode bmc
+depth 16
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -sv -I../../../rtl/soc -DWB_ARBITER_7TO1 -formal wb_arbiter_7to1_formal.v
+prep -top wb_arbiter_7to1
+
+[files]
+wb_arbiter_7to1_formal.v
+../../../rtl/soc/soc_config.vh

@@ -1,0 +1,8 @@
+# running in wb_decoder_cvr/src/
+read_verilog -sv -I../../../rtl/soc -DWB_DECODER -formal wb_decoder_formal.v
+prep -top wb_decoder
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

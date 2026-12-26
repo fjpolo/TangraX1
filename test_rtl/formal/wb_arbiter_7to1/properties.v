@@ -17,6 +17,14 @@
             `ASSUME(!rst_sys_n);
     end
 
+    reg prev_grant_held;
+    always @(posedge clk_sys or negedge rst_sys_n) begin
+        if (!rst_sys_n)
+            prev_grant_held <= 1'b0;
+        else
+            prev_grant_held <= grant_active && i_m_cyc[grant_id] && !i_abort;
+    end
+
     // Contract & Induction
     always @(posedge clk_sys) begin
         if (rst_sys_n) begin
@@ -34,9 +42,7 @@
             end
 
             // No mid-burst preemption while granted master holds wb_cyc (and no abort)
-            if (f_past_valid && $past(rst_sys_n) &&
-                $past(grant_active) && $past(i_m_cyc[$past(grant_id)]) &&
-                !$past(i_abort) && i_m_cyc[$past(grant_id)]) begin
+            if (f_past_valid && $past(rst_sys_n) && prev_grant_held) begin
                 `ASSERT(grant_active);
                 `ASSERT(grant_id == $past(grant_id));
             end

@@ -17,9 +17,9 @@ prf:    smtbmc z3
 cvr:    smtbmc z3
 
 [script]
-read_verilog -sv -I../../../../rtl/soc -DBUS_HEALTH_LATCH -formal bus_health_latch_formal.v
+read_verilog -sv -I../../../rtl/soc -DBUS_HEALTH_LATCH -formal bus_health_latch_formal.v
 prep -top bus_health_latch
 
 [files]
 bus_health_latch_formal.v
-../../../../rtl/soc/soc_config.vh
+../../../rtl/soc/soc_config.vh

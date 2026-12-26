@@ -4,7 +4,7 @@ if [ -f "$HOME/oss-cad-suite/environment" ]; then
     source "$HOME/oss-cad-suite/environment"
 fi
 
-ROOT_DIR="$(cd "../../../.." && pwd)"
+ROOT_DIR="$(cd "../../.." && pwd)"
 ORIGINAL_FILE="$ROOT_DIR/rtl/bus/wb_interconnect.v"
 FORMAL_FILE="properties.v"
 CONFIG_FILE="wb_interconnect.sby"

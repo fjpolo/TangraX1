@@ -1,0 +1,8 @@
+# running in bus_health_latch_prf/src/
+read_verilog -sv -I../../../rtl/soc -DBUS_HEALTH_LATCH -formal bus_health_latch_formal.v
+prep -top bus_health_latch
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

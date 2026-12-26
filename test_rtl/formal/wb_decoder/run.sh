@@ -4,7 +4,7 @@ if [ -f "$HOME/oss-cad-suite/environment" ]; then
     source "$HOME/oss-cad-suite/environment"
 fi
 
-ROOT_DIR="$(cd "../../../.." && pwd)"
+ROOT_DIR="$(cd "../../.." && pwd)"
 ORIGINAL_FILE="$ROOT_DIR/rtl/bus/wb_decoder.v"
 FORMAL_FILE="properties.v"
 CONFIG_FILE="wb_decoder.sby"

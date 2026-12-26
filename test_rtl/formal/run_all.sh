@@ -28,3 +28,4 @@ for dir in "$SCRIPT_DIR"/*/; do
 done
 
 exit $FAIL
+

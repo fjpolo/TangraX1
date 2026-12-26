@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-26T22:58:53" hostname="MacBook-Pro-von-fjpolo.local" package="wb_decoder" id="0" name="prf" tests="8" errors="0" failures="0" time="2" skipped="2">
+<properties>
+<property name="os" value="Darwin"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="prf" name="build execution" time="0">
+</testcase>
+<testcase classname="prf" name="Property ASSERT in wb_decoder at wb_decoder_formal.v:185.13-185.38" time="0" type="ASSERT" location="wb_decoder_formal.v:185.13-185.38" id="_witness_.check_assert_wb_decoder_formal_v_185_69">
+</testcase>
+<testcase classname="prf" name="Property ASSERT in wb_decoder at wb_decoder_formal.v:186.13-186.38" time="0" type="ASSERT" location="wb_decoder_formal.v:186.13-186.38" id="_witness_.check_assert_wb_decoder_formal_v_186_135">
+</testcase>
+<testcase classname="prf" name="Property ASSERT in wb_decoder at wb_decoder_formal.v:190.17-190.54" time="0" type="ASSERT" location="wb_decoder_formal.v:190.17-190.54" id="_witness_.check_assert_wb_decoder_formal_v_190_203">
+</testcase>
+<testcase classname="prf" name="Property ASSERT in wb_decoder at wb_decoder_formal.v:197.17-197.32" time="0" type="ASSERT" location="wb_decoder_formal.v:197.17-197.32" id="_witness_.check_assert_wb_decoder_formal_v_197_209">
+</testcase>
+<testcase classname="prf" name="Property ASSERT in wb_decoder at wb_decoder_formal.v:198.17-198.33" time="0" type="ASSERT" location="wb_decoder_formal.v:198.17-198.33" id="_witness_.check_assert_wb_decoder_formal_v_198_210">
+</testcase>
+<testcase classname="prf" name="Property ASSERT in wb_decoder at wb_decoder_formal.v:199.17-199.51" time="0" type="ASSERT" location="wb_decoder_formal.v:199.17-199.51" id="_witness_.check_assert_wb_decoder_formal_v_199_212">
+</testcase>
+<testcase classname="prf" name="Property COVER in wb_decoder at wb_decoder_formal.v:207.13-207.31" time="0" type="COVER" location="wb_decoder_formal.v:207.13-207.31" id="_witness_.check_cover_wb_decoder_formal_v_207_218">
+<skipped />
+</testcase>
+<testcase classname="prf" name="Property COVER in wb_decoder at wb_decoder_formal.v:208.13-208.27" time="0" type="COVER" location="wb_decoder_formal.v:208.13-208.27" id="_witness_.check_cover_wb_decoder_formal_v_208_219">
+<skipped />
+</testcase>
+<system-out>SBY 22:58:52 [wb_decoder_bound] Removing directory '/Users/fjpolo/Workspace/NegraX1/test_rtl/formal/wb_decoder/wb_decoder_bound'.
+SBY 22:58:52 [wb_decoder_prf] Removing directory '/Users/fjpolo/Workspace/NegraX1/test_rtl/formal/wb_decoder/wb_decoder_prf'.
+SBY 22:58:52 [wb_decoder_prf] Copy '/Users/fjpolo/Workspace/NegraX1/test_rtl/formal/wb_decoder/wb_decoder_formal.v' to '/Users/fjpolo/Workspace/NegraX1/test_rtl/formal/wb_decoder/wb_decoder_prf/src/wb_decoder_formal.v'.
+SBY 22:58:52 [wb_decoder_prf] Copy '/Users/fjpolo/Workspace/NegraX1/rtl/soc/soc_config.vh' to '/Users/fjpolo/Workspace/NegraX1/test_rtl/formal/wb_decoder/wb_decoder_prf/src/soc_config.vh'.
+SBY 22:58:52 [wb_decoder_prf] engine_0: smtbmc z3
+SBY 22:58:52 [wb_decoder_prf] base: starting process &quot;cd wb_decoder_prf/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 22:58:52 [wb_decoder_prf] base: finished (returncode=0)
+SBY 22:58:52 [wb_decoder_prf] prep: starting process &quot;cd wb_decoder_prf/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 22:58:52 [wb_decoder_prf] prep: finished (returncode=0)
+SBY 22:58:52 [wb_decoder_prf] smt2: starting process &quot;cd wb_decoder_prf/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 22:58:52 [wb_decoder_prf] smt2: finished (returncode=0)
+SBY 22:58:52 [wb_decoder_prf] engine_0.basecase: starting process &quot;cd wb_decoder_prf; yosys-smtbmc -s z3 --presat --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 22:58:52 [wb_decoder_prf] engine_0.induction: starting process &quot;cd wb_decoder_prf; yosys-smtbmc -s z3 --presat -i --noprogress -t 8  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY 22:58:52 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 22:58:52 [wb_decoder_prf] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 22:58:52 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 22:58:52 [wb_decoder_prf] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY 22:58:53 [wb_decoder_prf] engine_0.induction: ##   0:00:00  Trying induction in step 7..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 22:58:53 [wb_decoder_prf] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY 22:58:53 [wb_decoder_prf] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 22:58:53 [wb_decoder_prf] engine_0.induction: ##   0:00:00  Status: passed
+SBY 22:58:53 [wb_decoder_prf] engine_0.induction: finished (returncode=0)
+SBY 22:58:53 [wb_decoder_prf] engine_0.induction: Status returned by engine for induction: pass
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: finished (returncode=0)
+SBY 22:58:53 [wb_decoder_prf] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 22:58:53 [wb_decoder_prf] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 22:58:53 [wb_decoder_prf] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 22:58:53 [wb_decoder_prf] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 22:58:53 [wb_decoder_prf] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 22:58:53 [wb_decoder_prf] summary: engine_0 did not produce any traces
+SBY 22:58:53 [wb_decoder_prf] summary: successful proof by k-induction.
+SBY 22:58:53 [wb_decoder_prf] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

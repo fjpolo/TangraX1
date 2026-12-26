@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-26T22:58:52" hostname="MacBook-Pro-von-fjpolo.local" package="wb_arbiter_7to1" id="0" name="bound" tests="12" errors="0" failures="0" time="1" skipped="3">
+<properties>
+<property name="os" value="Darwin"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="bound" name="build execution" time="0">
+</testcase>
+<testcase classname="bound" name="Property ASSERT in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:146.13-146.45" time="0" type="ASSERT" location="wb_arbiter_7to1_formal.v:146.13-146.45" id="_witness_.check_assert_wb_arbiter_7to1_formal_v_146_83">
+</testcase>
+<testcase classname="bound" name="Property ASSERT in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:149.13-149.38" time="0" type="ASSERT" location="wb_arbiter_7to1_formal.v:149.13-149.38" id="_witness_.check_assert_wb_arbiter_7to1_formal_v_149_85">
+</testcase>
+<testcase classname="bound" name="Property ASSERT in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:150.13-150.38" time="0" type="ASSERT" location="wb_arbiter_7to1_formal.v:150.13-150.38" id="_witness_.check_assert_wb_arbiter_7to1_formal_v_150_115">
+</testcase>
+<testcase classname="bound" name="Property ASSERT in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:154.17-154.33" time="0" type="ASSERT" location="wb_arbiter_7to1_formal.v:154.17-154.33" id="_witness_.check_assert_wb_arbiter_7to1_formal_v_154_146">
+</testcase>
+<testcase classname="bound" name="Property ASSERT in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:155.17-155.35" time="0" type="ASSERT" location="wb_arbiter_7to1_formal.v:155.17-155.35" id="_witness_.check_assert_wb_arbiter_7to1_formal_v_155_148">
+</testcase>
+<testcase classname="bound" name="Property ASSERT in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:160.17-160.37" time="0" type="ASSERT" location="wb_arbiter_7to1_formal.v:160.17-160.37" id="_witness_.check_assert_wb_arbiter_7to1_formal_v_160_152">
+</testcase>
+<testcase classname="bound" name="Property ASSERT in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:161.17-161.52" time="0" type="ASSERT" location="wb_arbiter_7to1_formal.v:161.17-161.52" id="_witness_.check_assert_wb_arbiter_7to1_formal_v_161_153">
+</testcase>
+<testcase classname="bound" name="Property ASSERT in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:167.17-167.37" time="0" type="ASSERT" location="wb_arbiter_7to1_formal.v:167.17-167.37" id="_witness_.check_assert_wb_arbiter_7to1_formal_v_167_161">
+</testcase>
+<testcase classname="bound" name="Property ASSERT in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:168.17-168.41" time="0" type="ASSERT" location="wb_arbiter_7to1_formal.v:168.17-168.41" id="_witness_.check_assert_wb_arbiter_7to1_formal_v_168_162">
+</testcase>
+<testcase classname="bound" name="Property COVER in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:176.13-176.57" time="0" type="COVER" location="wb_arbiter_7to1_formal.v:176.13-176.57" id="_witness_.check_cover_wb_arbiter_7to1_formal_v_176_165">
+<skipped />
+</testcase>
+<testcase classname="bound" name="Property COVER in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:177.13-177.57" time="0" type="COVER" location="wb_arbiter_7to1_formal.v:177.13-177.57" id="_witness_.check_cover_wb_arbiter_7to1_formal_v_177_168">
+<skipped />
+</testcase>
+<testcase classname="bound" name="Property COVER in wb_arbiter_7to1 at wb_arbiter_7to1_formal.v:178.13-178.41" time="0" type="COVER" location="wb_arbiter_7to1_formal.v:178.13-178.41" id="_witness_.check_cover_wb_arbiter_7to1_formal_v_178_171">
+<skipped />
+</testcase>
+<system-out>SBY 22:58:51 [wb_arbiter_7to1_bound] Removing directory '/Users/fjpolo/Workspace/NegraX1/test_rtl/formal/wb_arbiter_7to1/wb_arbiter_7to1_bound'.
+SBY 22:58:51 [wb_arbiter_7to1_bound] Copy '/Users/fjpolo/Workspace/NegraX1/test_rtl/formal/wb_arbiter_7to1/wb_arbiter_7to1_formal.v' to '/Users/fjpolo/Workspace/NegraX1/test_rtl/formal/wb_arbiter_7to1/wb_arbiter_7to1_bound/src/wb_arbiter_7to1_formal.v'.
+SBY 22:58:51 [wb_arbiter_7to1_bound] Copy '/Users/fjpolo/Workspace/NegraX1/rtl/soc/soc_config.vh' to '/Users/fjpolo/Workspace/NegraX1/test_rtl/formal/wb_arbiter_7to1/wb_arbiter_7to1_bound/src/soc_config.vh'.
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: smtbmc z3
+SBY 22:58:51 [wb_arbiter_7to1_bound] base: starting process &quot;cd wb_arbiter_7to1_bound/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 22:58:51 [wb_arbiter_7to1_bound] base: finished (returncode=0)
+SBY 22:58:51 [wb_arbiter_7to1_bound] prep: starting process &quot;cd wb_arbiter_7to1_bound/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 22:58:51 [wb_arbiter_7to1_bound] prep: finished (returncode=0)
+SBY 22:58:51 [wb_arbiter_7to1_bound] smt2: starting process &quot;cd wb_arbiter_7to1_bound/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 22:58:51 [wb_arbiter_7to1_bound] smt2: finished (returncode=0)
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: starting process &quot;cd wb_arbiter_7to1_bound; yosys-smtbmc -s z3 --presat --noprogress -t 16  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Solver: z3
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 22:58:51 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 22:58:52 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 22:58:52 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 22:58:52 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 22:58:52 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 22:58:52 [wb_arbiter_7to1_bound] engine_0: ##   0:00:00  Status: passed
+SBY 22:58:52 [wb_arbiter_7to1_bound] engine_0: finished (returncode=0)
+SBY 22:58:52 [wb_arbiter_7to1_bound] engine_0: Status returned by engine: pass
+SBY 22:58:52 [wb_arbiter_7to1_bound] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:58:52 [wb_arbiter_7to1_bound] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 22:58:52 [wb_arbiter_7to1_bound] summary: engine_0 (smtbmc z3) returned pass
+SBY 22:58:52 [wb_arbiter_7to1_bound] summary: engine_0 did not produce any traces
+SBY 22:58:52 [wb_arbiter_7to1_bound] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>
