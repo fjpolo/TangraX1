@@ -1,21 +1,22 @@
 // =============================================================================
 // Tang Console 60K (GW5AT-LV60PG484A) Physical Constraints (.cst)
-// Device: GW5AT-LV60PG484AC1/I0 (GW5AT-60, PBGA484A, Version B)
-// Verify pin numbers against Sipeed Tang Console 60K schematic before P&R:
-//   https://dl.sipeed.com/shareURL/TANG/Console/02_Schematic
+// Device: GW5AT-60B / GW5AT-LV60PG484AC1/I0
+// Verified against Sipeed TangMega-60K-example (pmod_led.cst & NEO_DOCK.cst)
 // =============================================================================
 
-// --- System Clock (50 MHz) ---
-// IO_LOC "clk_sys" <PIN>;
-// IO_PORT "clk_sys" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+// --- System Clock (50 MHz SOM Oscillator) ---
+IO_LOC "clk_sys" V22;
+IO_PORT "clk_sys" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
 
-// --- Reset / User Button (Active-Low) ---
-// IO_LOC "rst_sys_n" <PIN>;
-// IO_PORT "rst_sys_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+// --- Reset / User Key (Active-Low, 1.5V Bank) ---
+IO_LOC "rst_sys_n" AA13;
+IO_PORT "rst_sys_n" IO_TYPE=LVCMOS15 PULL_MODE=UP BANK_VCCIO=1.5;
 
-// --- UART0 (BL616 USB-UART Bridge) ---
-// IO_LOC "uart0_tx" <PIN>;
-// IO_PORT "uart0_tx" IO_TYPE=LVCMOS33 DRIVE=8;
-// IO_LOC "uart0_rx" <PIN>;
-// IO_PORT "uart0_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+// --- Status / Bus Monitor IRQ LED ---
+IO_LOC "o_bus_mon_irq" T18;
+IO_PORT "o_bus_mon_irq" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
 
+// --- Phase B+ Reference Pins (uncomment when wired in top.v / tang_console_60k_top.v) ---
+// LEDs: R18, R17, P16, U21, T21, R19, P19 (LVCMOS33 DRIVE=8 BANK_VCCIO=3.3)
+// Keys: key1=AB13, rst_n_alt=Y12 (LVCMOS15 PULL_MODE=UP BANK_VCCIO=1.5)
+// HDMI TMDS: d0=J14,H14 | d1=J15,H15 | d2=K17,J17 | clk=G15,G16 | hpd_en=K13

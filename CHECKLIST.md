@@ -14,7 +14,7 @@
 - [x] Yosys `synth_gowin -family gw5a` synthesis passing (`./synthesize.sh`)
 - [x] Linux `x86_64` Gowin EDA Docker setup (`docker/gowin/`, `./synthesize.sh --docker`)
 - [x] Docker `gw_sh` P&R + `.fs` bitstream generation verified
-- [ ] Verified schematic pinout in `constraints/tang_console_60k.cst`
+- [x] Verified schematic pinout in `constraints/tang_console_60k.cst`
 - [ ] Board flash test via `./flash.sh`
 
 ## Phase B — BPMP + Boot ROM + UART0 + SPI Flash

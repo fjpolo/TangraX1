@@ -4,7 +4,7 @@ Tracked work items aligned with `Planning.md` (Rev 1.2).
 
 ## Immediate
 - [x] Verify full Gowin P&R + `.fs` bitstream generation via `./synthesize.sh --docker`
-- [ ] Fill verified Tang Console 60K (`GW5AT-LV60PG484A`) pinout into `constraints/tang_console_60k.cst`
+- [x] Fill verified Tang Console 60K (`GW5AT-LV60PG484A`) pinout into `constraints/tang_console_60k.cst`
 - [ ] Add `top.v` self-checking testbench (`test_rtl/simulation/icarus/top/`) and formal properties (`test_rtl/formal/top/`)
 
 ## Phase B — BPMP + Boot ROM + UART0 + SPI Flash
