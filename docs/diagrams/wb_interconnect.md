@@ -89,3 +89,7 @@ flowchart TD
     wb_interconnect["wb_interconnect"] --> wb_arbiter_7to1["u_arbiter : wb_arbiter_7to1"]
     wb_interconnect["wb_interconnect"] --> wb_decoder["u_decoder : wb_decoder"]
 ```
+
+## Yosys Schematic
+
+![wb_interconnect schematic](svg/wb_interconnect.svg)

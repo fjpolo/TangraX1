@@ -171,7 +171,7 @@ def generate_yosys_svg(mod, rtl_files, rtl_inc, svg_dir):
     ys_cmd = (
         f"read_verilog -sv -I{rtl_inc} {' '.join(rtl_files)}; "
         f"hierarchy -check -top {mod['name']}; proc; opt; "
-        f"show -format svg -prefix {os.path.join(svg_dir, mod['name'])}"
+        f"show -format svg -prefix {os.path.join(svg_dir, mod['name'])} {mod['name']}"
     )
     res = subprocess.run(["yosys", "-q", "-p", ys_cmd], capture_output=True, text=True)
     return res.returncode == 0

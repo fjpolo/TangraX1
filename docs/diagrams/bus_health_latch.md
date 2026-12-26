@@ -61,3 +61,7 @@ flowchart LR
     mod_bus_health_latch --> out_o_bus_abort
     mod_bus_health_latch --> out_o_irq
 ```
+
+## Yosys Schematic
+
+![bus_health_latch schematic](svg/bus_health_latch.svg)

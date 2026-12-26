@@ -65,3 +65,7 @@ flowchart LR
     mod_wb_arbiter_7to1 --> out_o_grant_valid
     mod_wb_arbiter_7to1 --> out_o_grant_id
 ```
+
+## Yosys Schematic
+
+![wb_arbiter_7to1 schematic](svg/wb_arbiter_7to1.svg)

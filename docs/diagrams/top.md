@@ -73,3 +73,7 @@ flowchart TD
     wb_interconnect["wb_interconnect"] --> wb_decoder["u_decoder : wb_decoder"]
     top["top"] --> bus_health_latch["u_bus_health_latch : bus_health_latch"]
 ```
+
+## Yosys Schematic
+
+![top schematic](svg/top.svg)

@@ -59,3 +59,7 @@ flowchart LR
     mod_wb_decoder --> out_o_s_dat_w
     mod_wb_decoder --> out_o_s_sel
 ```
+
+## Yosys Schematic
+
+![wb_decoder schematic](svg/wb_decoder.svg)
