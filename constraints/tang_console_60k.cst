@@ -1,0 +1,21 @@
+// =============================================================================
+// Tang Console 60K (GW5AT-LV60PG484A) Physical Constraints (.cst)
+// Device: GW5AT-LV60PG484AC1/I0 (GW5AT-60, PBGA484A, Version B)
+// Verify pin numbers against Sipeed Tang Console 60K schematic before P&R:
+//   https://dl.sipeed.com/shareURL/TANG/Console/02_Schematic
+// =============================================================================
+
+// --- System Clock (50 MHz) ---
+// IO_LOC "clk_sys" <PIN>;
+// IO_PORT "clk_sys" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+// --- Reset / User Button (Active-Low) ---
+// IO_LOC "rst_sys_n" <PIN>;
+// IO_PORT "rst_sys_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// --- UART0 (BL616 USB-UART Bridge) ---
+// IO_LOC "uart0_tx" <PIN>;
+// IO_PORT "uart0_tx" IO_TYPE=LVCMOS33 DRIVE=8;
+// IO_LOC "uart0_rx" <PIN>;
+// IO_PORT "uart0_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+

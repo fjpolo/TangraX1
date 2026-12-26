@@ -13,7 +13,7 @@ mkdir -p "$SYNTH_DIR"
 
 TOP_MODULE="${1:-top}"
 RTL_INC="-I$ROOT_DIR/rtl/soc"
-RTL_SRCS=$(find "$ROOT_DIR/rtl" -name "*.v" | sort)
+RTL_SRCS=$(find "$ROOT_DIR/rtl" -name "*.v" | sort | tr '\n' ' ')
 
 echo "=== [SYNTH] NegraX1 SoC (Target: GW5AT-LV60PG484A, Top: $TOP_MODULE) ==="
 
@@ -29,6 +29,8 @@ if command -v yosys >/dev/null 2>&1; then
 
     yosys -q -l "$SYNTH_DIR/${TOP_MODULE}_yosys.log" "$YS_SCRIPT"
     echo "[SYNTH] Yosys synthesis complete. Netlist: $SYNTH_DIR/${TOP_MODULE}.json"
+    echo "[SYNTH] Resource summary:"
+    grep -A 30 "=== ${TOP_MODULE} ===" "$SYNTH_DIR/${TOP_MODULE}_yosys.log" | sed -n '/Number of cells:/,$p' || true
     echo "[SYNTH] Log: $SYNTH_DIR/${TOP_MODULE}_yosys.log"
 elif command -v gw_sh >/dev/null 2>&1; then
     echo "[SYNTH] Running Gowin CLI synthesis (gw_sh)..."
@@ -38,6 +40,8 @@ elif command -v gw_sh >/dev/null 2>&1; then
         for f in $RTL_SRCS; do
             echo "add_file $f"
         done
+        echo "add_file $ROOT_DIR/constraints/tang_console_60k.cst"
+        echo "add_file $ROOT_DIR/constraints/tang_console_60k.sdc"
         echo "set_option -top_module $TOP_MODULE"
         echo "set_option -include_path $ROOT_DIR/rtl/soc"
         echo "run syn"
