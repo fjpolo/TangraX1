@@ -1,0 +1,25 @@
+[tasks]
+bound
+prf
+cvr
+
+[options]
+bound:  mode bmc
+bound:  depth 16
+prf:    mode prove
+prf:    depth 8
+cvr:    mode cover
+cvr:    depth 32
+
+[engines]
+bound:  smtbmc z3
+prf:    smtbmc z3
+cvr:    smtbmc z3
+
+[script]
+read_verilog -sv -I../../../../rtl/soc -DBUS_HEALTH_LATCH -formal bus_health_latch_formal.v
+prep -top bus_health_latch
+
+[files]
+bus_health_latch_formal.v
+../../../../rtl/soc/soc_config.vh

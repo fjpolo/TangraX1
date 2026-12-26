@@ -5,6 +5,12 @@
 *.lxt2
 sim/out/
 obj_dir/
+test_rtl/simulation/icarus/*/testbench
+test_rtl/**/*_log.txt
+test_rtl/formal/*/*_formal.v
+test_rtl/formal/*/bound/
+test_rtl/formal/*/prf/
+test_rtl/formal/*/cvr/
 *.o
 *.elf
 *.bin
@@ -12,14 +18,6 @@ obj_dir/
 *.mi
 *.map
 *.lst
-
-# Gowin / IDE Artifacts
-impl/
-*.gprj.user
-*.fs
-*.pack
-*.rpt.html
-*.posp
 
 # OS / Editor
 .DS_Store

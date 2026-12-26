@@ -1,0 +1,12 @@
+#!/bin/bash
+set -e
+if [ -f "$HOME/oss-cad-suite/environment" ]; then
+    source "$HOME/oss-cad-suite/environment"
+fi
+
+ROOT_DIR="$(cd "../../../.." && pwd)"
+RTL_INC="-I$ROOT_DIR/rtl/soc"
+RTL_SRCS="$ROOT_DIR/rtl/periph/bus_health_latch.v"
+
+iverilog -g2012 -Wall $RTL_INC -o testbench testbench.v $RTL_SRCS
+vvp testbench
