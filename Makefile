@@ -8,9 +8,18 @@ RTL_BUS  := rtl/bus/wb_arbiter_7to1.v rtl/bus/wb_decoder.v rtl/bus/wb_interconne
 RTL_PERIPH := rtl/periph/bus_health_latch.v
 RTL_INC  := -Irtl/soc
 
-.PHONY: all sim sim-wb test-all sim-modules formal clean
+.PHONY: all build synth test sim sim-wb test-all sim-modules formal clean
 
-all: sim
+all: build test
+
+build:
+	./build.sh
+
+synth:
+	./synthesize.sh
+
+test:
+	./test.sh
 
 $(SIM_OUT):
 	mkdir -p $(SIM_OUT)

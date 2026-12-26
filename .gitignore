@@ -1,4 +1,5 @@
 # Simulation & Build Artifacts
+build/
 *.vvp
 *.vcd
 *.fst
