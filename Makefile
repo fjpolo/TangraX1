@@ -8,7 +8,7 @@ RTL_BUS  := rtl/bus/wb_arbiter_7to1.v rtl/bus/wb_decoder.v rtl/bus/wb_interconne
 RTL_PERIPH := rtl/periph/bus_health_latch.v
 RTL_INC  := -Irtl/soc
 
-.PHONY: all build synth synth-gowin test diagrams flash sim sim-wb test-all sim-modules formal clean
+.PHONY: all build synth synth-gowin synth-yosys test diagrams flash sim sim-wb test-all sim-modules formal clean
 
 all: build test
 
@@ -20,6 +20,9 @@ synth:
 
 synth-gowin:
 	./synthesize_GOWIN.sh
+
+synth-yosys:
+	./synthesize_yosys.sh
 
 test:
 	./test.sh
