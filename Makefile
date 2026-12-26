@@ -22,7 +22,7 @@ test:
 	./test.sh
 
 diagrams:
-	python3 scripts/gen_diagrams.py --svg
+	./diagrams.sh
 
 $(SIM_OUT):
 	mkdir -p $(SIM_OUT)
