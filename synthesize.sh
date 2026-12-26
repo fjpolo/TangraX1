@@ -8,16 +8,57 @@ if [ -f "$HOME/oss-cad-suite/environment" ]; then
     source "$HOME/oss-cad-suite/environment"
 fi
 
+USE_DOCKER=0
+TOP_MODULE="top"
+
+for arg in "$@"; do
+    case "$arg" in
+        --docker) USE_DOCKER=1 ;;
+        *) TOP_MODULE="$arg" ;;
+    esac
+done
+
 SYNTH_DIR="$ROOT_DIR/build/synth"
 mkdir -p "$SYNTH_DIR"
 
-TOP_MODULE="${1:-top}"
 RTL_INC="-I$ROOT_DIR/rtl/soc"
 RTL_SRCS=$(find "$ROOT_DIR/rtl" -name "*.v" | sort | tr '\n' ' ')
+RTL_REL_SRCS=$(find rtl -name "*.v" | sort | tr '\n' ' ')
 
 echo "=== [SYNTH] NegraX1 SoC (Target: GW5AT-LV60PG484A, Top: $TOP_MODULE) ==="
 
-if command -v yosys >/dev/null 2>&1; then
+if [ "$USE_DOCKER" -eq 1 ]; then
+    if ! docker info >/dev/null 2>&1; then
+        echo "[SYNTH] ERROR: Docker daemon is not running. Start Docker Desktop first (open -a Docker)."
+        exit 1
+    fi
+    if ! docker image inspect negrax1-gowin:latest >/dev/null 2>&1; then
+        echo "[SYNTH] Building negrax1-gowin:latest..."
+        "$ROOT_DIR/docker/gowin/build_image.sh"
+    fi
+
+    TCL_SCRIPT="$SYNTH_DIR/${TOP_MODULE}_docker.tcl"
+    {
+        echo "set_device -name GW5AT-LV60PG484AC1/I0 GW5AT-60B"
+        for f in $RTL_REL_SRCS; do
+            echo "add_file /workspace/$f"
+        done
+        echo "add_file /workspace/constraints/tang_console_60k.cst"
+        echo "add_file /workspace/constraints/tang_console_60k.sdc"
+        echo "set_option -top_module $TOP_MODULE"
+        echo "set_option -include_path /workspace/rtl/soc"
+        echo "set_option -output_base_name $TOP_MODULE"
+        echo "run all"
+    } > "$TCL_SCRIPT"
+
+    echo "[SYNTH] Running Gowin gw_sh inside Docker (synth + P&R + .fs)..."
+    docker run --rm --platform linux/amd64 \
+        -v "$ROOT_DIR:/workspace" \
+        -w /workspace/build/synth \
+        negrax1-gowin:latest \
+        gw_sh "/workspace/build/synth/${TOP_MODULE}_docker.tcl"
+    echo "[SYNTH] Docker Gowin build complete. Check $SYNTH_DIR/impl/pnr/"
+elif command -v yosys >/dev/null 2>&1; then
     echo "[SYNTH] Running Yosys synthesis (synth_gowin -family gw5a)..."
     YS_SCRIPT="$SYNTH_DIR/${TOP_MODULE}.ys"
     {
@@ -36,7 +77,7 @@ elif command -v gw_sh >/dev/null 2>&1; then
     echo "[SYNTH] Running Gowin CLI synthesis (gw_sh)..."
     TCL_SCRIPT="$SYNTH_DIR/${TOP_MODULE}.tcl"
     {
-        echo "set_device -name GW5AT-LV60PG484A GW5AT-60B"
+        echo "set_device -name GW5AT-LV60PG484AC1/I0 GW5AT-60B"
         for f in $RTL_SRCS; do
             echo "add_file $f"
         done
@@ -44,14 +85,12 @@ elif command -v gw_sh >/dev/null 2>&1; then
         echo "add_file $ROOT_DIR/constraints/tang_console_60k.sdc"
         echo "set_option -top_module $TOP_MODULE"
         echo "set_option -include_path $ROOT_DIR/rtl/soc"
-        echo "run syn"
+        echo "run all"
     } > "$TCL_SCRIPT"
     gw_sh "$TCL_SCRIPT"
 else
-    echo "[SYNTH] WARNING: Neither yosys nor gw_sh found in PATH."
-    echo "[SYNTH] Install OSS CAD Suite (yosys) or Gowin EDA (gw_sh) to run synthesis."
+    echo "[SYNTH] WARNING: Neither yosys nor gw_sh found in PATH (use --docker for containerized gw_sh)."
     exit 0
 fi
 
 echo "=== [SYNTH] Done ==="
-

@@ -25,6 +25,16 @@ test_rtl/formal/*/wb_interconnect/
 *.map
 *.lst
 
+# Gowin / IDE Artifacts
+impl/
+*.gprj.user
+*.fs
+*.pack
+*.rpt.html
+*.posp
+docker/gowin/*.tar.gz
+docker/gowin/*.tgz
+
 # OS / Editor
 .DS_Store
 *.swp
