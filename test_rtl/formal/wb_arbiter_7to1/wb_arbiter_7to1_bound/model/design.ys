@@ -1,8 +1,0 @@
-# running in wb_arbiter_7to1_bound/src/
-read_verilog -sv -I../../../rtl/soc -DWB_ARBITER_7TO1 -formal wb_arbiter_7to1_formal.v
-prep -top wb_arbiter_7to1
-
-hierarchy -smtcheck
-rename -witness
-write_jny -no-connections ../model/design.json
-write_rtlil ../model/design.il

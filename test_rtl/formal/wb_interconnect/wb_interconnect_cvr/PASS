@@ -1,7 +1,0 @@
-Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
-Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
-engine_0 (smtbmc z3) returned pass
-cover trace: engine_0/trace0.vcd
-  reached cover statement wb_interconnect._witness_.check_cover_wb_interconnect_formal_v_158_317 at wb_interconnect_formal.v:158.13-158.28 in step 3
-cover trace: engine_0/trace1.vcd
-  reached cover statement wb_interconnect._witness_.check_cover_wb_interconnect_formal_v_157_316 at wb_interconnect_formal.v:157.13-157.31 in step 3

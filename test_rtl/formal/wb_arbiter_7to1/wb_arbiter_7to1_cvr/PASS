@@ -1,9 +1,0 @@
-Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
-Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
-engine_0 (smtbmc z3) returned pass
-cover trace: engine_0/trace0.vcd
-  reached cover statement wb_arbiter_7to1._witness_.check_cover_wb_arbiter_7to1_formal_v_177_168 at wb_arbiter_7to1_formal.v:177.13-177.57 in step 3
-cover trace: engine_0/trace1.vcd
-  reached cover statement wb_arbiter_7to1._witness_.check_cover_wb_arbiter_7to1_formal_v_178_171 at wb_arbiter_7to1_formal.v:178.13-178.41 in step 3
-cover trace: engine_0/trace2.vcd
-  reached cover statement wb_arbiter_7to1._witness_.check_cover_wb_arbiter_7to1_formal_v_176_165 at wb_arbiter_7to1_formal.v:176.13-176.57 in step 3

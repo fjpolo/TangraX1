@@ -1,8 +1,0 @@
-# running in wb_interconnect_bound/src/
-read_verilog -sv -I../../../rtl/soc -DWB_INTERCONNECT -formal wb_arbiter_7to1.v wb_decoder.v wb_interconnect_formal.v
-prep -top wb_interconnect
-
-hierarchy -smtcheck
-rename -witness
-write_jny -no-connections ../model/design.json
-write_rtlil ../model/design.il

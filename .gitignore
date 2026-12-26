@@ -9,9 +9,14 @@ obj_dir/
 test_rtl/simulation/icarus/*/testbench
 test_rtl/**/*_log.txt
 test_rtl/formal/*/*_formal.v
-test_rtl/formal/*/bound/
-test_rtl/formal/*/prf/
-test_rtl/formal/*/cvr/
+test_rtl/formal/*/*_bound/
+test_rtl/formal/*/*_prf/
+test_rtl/formal/*/*_cvr/
+test_rtl/formal/*/bus_health_latch/
+test_rtl/formal/*/wb_arbiter_7to1/
+test_rtl/formal/*/wb_decoder/
+test_rtl/formal/*/wb_interconnect/
+*.sqlite
 *.o
 *.elf
 *.bin
