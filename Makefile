@@ -8,7 +8,7 @@ RTL_BUS  := rtl/bus/wb_arbiter_7to1.v rtl/bus/wb_decoder.v rtl/bus/wb_interconne
 RTL_PERIPH := rtl/periph/bus_health_latch.v
 RTL_INC  := -Irtl/soc
 
-.PHONY: all build synth test diagrams program sim sim-wb test-all sim-modules formal clean
+.PHONY: all build synth test diagrams flash sim sim-wb test-all sim-modules formal clean
 
 all: build test
 
@@ -24,8 +24,8 @@ test:
 diagrams:
 	./diagrams.sh
 
-program:
-	./program.sh
+flash:
+	./flash.sh
 
 $(SIM_OUT):
 	mkdir -p $(SIM_OUT)

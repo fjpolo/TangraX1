@@ -1,18 +1,27 @@
-FROM --platform=linux/amd64 ubuntu:22.04
+FROM ubuntu:22.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
+    libasound2 \
+    libdbus-1-3 \
     libfontconfig1 \
     libfreetype6 \
     libgl1 \
     libglib2.0-0 \
+    libnspr4 \
+    libnss3 \
     libsm6 \
     libx11-6 \
+    libxcomposite1 \
+    libxdamage1 \
     libxext6 \
     libxi6 \
+    libxkbcommon0 \
+    libxrandr2 \
     libxrender1 \
+    libxtst6 \
     && rm -rf /var/lib/apt/lists/*
 
 ARG GOWIN_TARBALL
@@ -30,3 +39,4 @@ ENV PATH="/opt/gowin_ide_bin:${PATH}"
 
 WORKDIR /workspace
 CMD ["gw_sh"]
+

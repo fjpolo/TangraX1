@@ -24,7 +24,7 @@ fi
 
 if [ ! -f "$BITSTREAM" ]; then
     echo "[PROGRAM] ERROR: Bitstream not found: $BITSTREAM"
-    echo "Usage: ./program.sh [--flash] [path/to/bitstream.fs]"
+    echo "Usage: ./flash.sh [--flash] [path/to/bitstream.fs]"
     exit 1
 fi
 

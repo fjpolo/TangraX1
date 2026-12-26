@@ -39,7 +39,7 @@ if [ "$USE_DOCKER" -eq 1 ]; then
 
     TCL_SCRIPT="$SYNTH_DIR/${TOP_MODULE}_docker.tcl"
     {
-        echo "set_device -name GW5AT-LV60PG484AC1/I0 GW5AT-60B"
+        echo "set_device -name GW5AT-60B GW5AT-LV60PG484AC1/I0"
         for f in $RTL_REL_SRCS; do
             echo "add_file /workspace/$f"
         done
@@ -53,6 +53,8 @@ if [ "$USE_DOCKER" -eq 1 ]; then
 
     echo "[SYNTH] Running Gowin gw_sh inside Docker (synth + P&R + .fs)..."
     docker run --rm --platform linux/amd64 \
+        -e QT_QPA_PLATFORM=offscreen \
+        -e LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libfreetype.so.6 \
         -v "$ROOT_DIR:/workspace" \
         -w /workspace/build/synth \
         negrax1-gowin:latest \
@@ -77,7 +79,7 @@ elif command -v gw_sh >/dev/null 2>&1; then
     echo "[SYNTH] Running Gowin CLI synthesis (gw_sh)..."
     TCL_SCRIPT="$SYNTH_DIR/${TOP_MODULE}.tcl"
     {
-        echo "set_device -name GW5AT-LV60PG484AC1/I0 GW5AT-60B"
+        echo "set_device -name GW5AT-60B GW5AT-LV60PG484AC1/I0"
         for f in $RTL_SRCS; do
             echo "add_file $f"
         done
