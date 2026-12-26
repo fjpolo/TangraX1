@@ -19,7 +19,7 @@ for arg in "$@"; do
 done
 
 if [ -z "$BITSTREAM" ]; then
-    BITSTREAM="$ROOT_DIR/build/synth/top.fs"
+    BITSTREAM="$ROOT_DIR/build/synth/impl/pnr/tang_console_60k_top.fs"
 fi
 
 if [ ! -f "$BITSTREAM" ]; then
@@ -36,10 +36,10 @@ fi
 echo "=== [PROGRAM] Tang Console 60K (GW5AT-LV60PG484A) ==="
 if [ "$FLASH_MODE" -eq 1 ]; then
     echo "[PROGRAM] Writing to external SPI flash: $BITSTREAM"
-    openFPGALoader -b tangprimer25k -f "$BITSTREAM" || openFPGALoader -c ft2232 -f "$BITSTREAM"
+    openFPGALoader -b tangconsole -f "$BITSTREAM"
 else
     echo "[PROGRAM] Loading to FPGA SRAM: $BITSTREAM"
-    openFPGALoader -b tangprimer25k "$BITSTREAM" || openFPGALoader -c ft2232 "$BITSTREAM"
+    openFPGALoader -b tangconsole "$BITSTREAM"
 fi
 echo "=== [PROGRAM] Done ==="
 
